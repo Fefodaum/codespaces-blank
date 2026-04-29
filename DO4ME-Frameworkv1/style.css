@@ -1,0 +1,353 @@
+/* =====================================================
+   DO4ME UI SYSTEM v1.0 - DRACULA EDITION
+
+   Este arquivo define:
+   - Reset global (padronização entre navegadores)
+   - Tokens (design system)
+   - Estilos base (tipografia e cores)
+   - Layout (grid e flex)
+   - Componentes semânticos (HTML puro estilizado)
+   - Utilitários (ajustes rápidos)
+   - Responsividade (mobile-first)
+
+   Filosofia:
+   - Leve
+   - Semântico
+   - Escalável
+   - Mobile-first
+===================================================== */
+
+
+/* =====================================================
+   RESET GLOBAL
+   Remove inconsistências entre navegadores e cria base previsível
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; 
+  /* Faz com que padding e border NÃO aumentem o tamanho do elemento */
+
+  margin: 0; 
+  /* Remove margens padrão (ex: <h1>, <p>) */
+
+  padding: 0; 
+  /* Remove espaçamentos internos padrão */
+}
+
+html {
+  line-height: 1.5; 
+  /* Altura de linha base (melhora leitura geral) */
+
+  -webkit-text-size-adjust: 100%; 
+  /* Evita zoom automático de texto no iOS */
+}
+
+
+/* =====================================================
+   TOKENS (Design System)
+   Todas as decisões visuais ficam aqui.
+   Alterar aqui impacta o sistema inteiro.
+===================================================== */
+:root {
+
+  /* ===== CORES PRINCIPAIS ===== */
+
+  --color-primary: #bd93f9; 
+  /* Roxo Dracula - usado em botões, links e destaques */
+
+  --color-primary-hover: #a77bf3; 
+  /* Versão mais escura para hover/interação */
+
+
+  /* ===== CORES DE FUNDO ===== */
+
+  --color-bg: #282a36; 
+  /* Fundo principal da aplicação */
+
+  --color-surface: #44475a; 
+  /* Fundo de cards, sections e containers */
+
+  --color-border: #6272a4; 
+  /* Cor padrão de bordas */
+
+
+  /* ===== TEXTO ===== */
+
+  --color-text: #f8f8f2; 
+  /* Cor principal do texto (alto contraste) */
+
+  --color-muted: #6272a4; 
+  /* Texto secundário (descrições, labels) */
+
+
+  /* ===== ESCALA VISUAL ===== */
+
+  --radius: 10px; 
+  /* Arredondamento padrão (cards, botões, inputs) */
+
+  --spacing: 8px; 
+  /* Unidade base de espaçamento (tudo deriva daqui) */
+
+
+  /* ===== TIPOGRAFIA ===== */
+
+  --font-base: 'Inter', system-ui, sans-serif; 
+  /* Fonte principal do sistema */
+}
+
+
+/* =====================================================
+   BASE (Mobile First)
+   Estilo padrão aplicado em toda aplicação
+===================================================== */
+body {
+  font-family: var(--font-base); 
+  /* Aplica fonte global */
+
+  background: var(--color-bg); 
+  /* Define fundo escuro */
+
+  color: var(--color-text); 
+  /* Define cor padrão do texto */
+
+  padding: var(--spacing); 
+  /* Espaçamento inicial (pensado para mobile) */
+}
+
+
+/* Títulos */
+h1, h2, h3, h4 {
+  margin-bottom: var(--spacing); 
+  /* Espaço abaixo para separar conteúdo */
+}
+
+
+/* Parágrafos */
+p {
+  color: var(--color-muted); 
+  /* Texto secundário para hierarquia visual */
+
+  margin-bottom: var(--spacing); 
+  /* Espaçamento entre blocos de texto */
+}
+
+
+/* =====================================================
+   LAYOUT
+   Estrutura base da aplicação
+===================================================== */
+
+/* Container centralizado */
+.container {
+  max-width: 1200px; 
+  /* Limita largura para evitar linhas muito longas */
+
+  margin: auto; 
+  /* Centraliza horizontalmente */
+}
+
+
+/* Grid responsivo */
+.grid {
+  display: grid; 
+
+  gap: calc(var(--spacing) * 2); 
+  /* Espaço entre elementos */
+
+  grid-template-columns: 1fr; 
+  /* Mobile-first: sempre 1 coluna inicialmente */
+}
+
+
+/* Flexbox base */
+.flex {
+  display: flex;
+}
+
+/* Direção horizontal */
+.row {
+  flex-direction: row;
+}
+
+/* Direção vertical */
+.column {
+  flex-direction: column;
+}
+
+
+/* =====================================================
+   COMPONENTES SEMÂNTICOS
+   Estilos automáticos baseados em HTML puro
+===================================================== */
+
+/* Cards automáticos */
+section, article {
+  background: var(--color-surface); 
+  /* Fundo do card */
+
+  padding: calc(var(--spacing) * 2); 
+  /* Espaçamento interno */
+
+  border-radius: var(--radius); 
+  /* Bordas arredondadas */
+
+  border: 1px solid var(--color-border); 
+  /* Borda leve */
+}
+
+
+/* Botões */
+button {
+  background: var(--color-primary); 
+  /* Cor principal */
+
+  color: #282a36; 
+  /* Contraste com o roxo */
+
+  border: none; 
+  /* Remove borda padrão */
+
+  padding: 10px 16px; 
+  /* Espaçamento interno */
+
+  border-radius: var(--radius); 
+  /* Arredondamento */
+
+  cursor: pointer; 
+  /* Cursor de clique */
+
+  transition: 0.2s; 
+  /* Animação suave */
+}
+
+/* Hover do botão */
+button:hover {
+  background: var(--color-primary-hover);
+}
+
+
+/* Inputs, textarea e select */
+input, textarea, select {
+  width: 100%; 
+  /* Ocupa toda largura disponível */
+
+  padding: 10px;
+
+  border-radius: var(--radius);
+
+  border: 1px solid var(--color-border);
+
+  background: #1e1f29; 
+  /* Fundo mais escuro que surface */
+
+  color: var(--color-text);
+}
+
+
+/* Labels */
+label {
+  margin-bottom: 4px; 
+  /* Espaço entre label e input */
+
+  display: block; 
+  /* Garante quebra de linha */
+}
+
+
+/* Formulários */
+form {
+  display: flex;
+
+  flex-direction: column; 
+  /* Campos empilhados */
+
+  gap: var(--spacing); 
+  /* Espaço entre campos */
+}
+
+
+/* Links */
+a {
+  color: var(--color-primary); 
+  /* Usa cor principal */
+
+  text-decoration: none; 
+  /* Remove sublinhado */
+}
+
+
+/* =====================================================
+   UTILITÁRIOS
+   Classes rápidas para ajustes específicos
+===================================================== */
+
+/* Margin Top */
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+
+/* Margin Bottom */
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+/* Margin Left */
+.ml-1 { margin-left: 8px; }
+.ml-2 { margin-left: 16px; }
+
+/* Padding */
+.p-1 { padding: 8px; }
+.p-2 { padding: 16px; }
+
+/* Texto */
+.text-center { text-align: center; }
+.text-muted { color: var(--color-muted); }
+
+/* Display */
+.hidden { display: none; }
+
+/* Width */
+.w-full { width: 100%; }
+
+/* Flex helpers */
+.justify-between { justify-content: space-between; }
+.align-center { align-items: center; }
+
+/* Espaçamento entre elementos flex/grid */
+.gap-1 { gap: 8px; }
+.gap-2 { gap: 16px; }
+
+
+/* =====================================================
+   SISTEMA DE ÍCONES
+   Padronização para SVG inline/sprite
+===================================================== */
+.icon {
+  width: 20px; 
+  height: 20px;
+
+  stroke: currentColor; 
+  /* Herda cor do texto */
+
+  fill: none;
+
+  stroke-width: 2;
+
+  display: inline-block;
+}
+
+
+/* =====================================================
+   RESPONSIVIDADE (Mobile → Desktop)
+===================================================== */
+@media (min-width: 768px) {
+
+  body {
+    padding: calc(var(--spacing) * 2); 
+    /* Mais espaço em telas maiores */
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr); 
+    /* Layout em 3 colunas no desktop */
+  }
+}

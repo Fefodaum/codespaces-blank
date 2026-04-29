@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- Responsividade: essencial para mobile-first -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título da página (SEO + aba do navegador) -->
+  <title>DO4ME - Plataforma Inteligente</title>
+
+  <!-- Importação do seu framework CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       HEADER (Topo da aplicação)
+       Contém logo + navegação principal
+  ====================================================== -->
+  <header class="container flex justify-between align-center">
+
+    <!-- Logo / Nome do sistema -->
+    <h2>DO4ME</h2>
+
+    <!-- Navegação principal -->
+    <nav class="flex align-center gap-1">
+
+      <!-- Links principais -->
+      <a href="#">Início</a>
+      <a href="#">Recursos</a>
+      <a href="#">Login</a>
+
+    </nav>
+  </header>
+
+
+  <!-- =====================================================
+       MAIN (Conteúdo principal da página)
+       Tudo que for conteúdo relevante deve ficar aqui
+  ====================================================== -->
+  <main class="container mt-2">
+
+    <!-- =====================================================
+         HERO (Seção de destaque inicial)
+         Apresenta o produto e chama atenção do usuário
+    ====================================================== -->
+    <section class="text-center">
+
+      <h1>Organize, gerencie e evolua seu negócio</h1>
+
+      <p class="text-muted">
+        Um sistema completo para produtividade, CRM e gestão inteligente.
+      </p>
+
+      <!-- Botão principal (CTA) -->
+      <button class="mt-2">
+        
+        <!-- Ícone + texto -->
+        <span class="flex align-center gap-1">
+
+          <!-- Ícone SVG do sistema -->
+          <svg class="icon">
+            <use href="icons.svg#icon-plus"></use>
+          </svg>
+
+          <b>Começar agora</b>
+        </span>
+
+      </button>
+
+    </section>
+
+
+    <!-- =====================================================
+         FEATURES (Blocos de funcionalidades)
+         Cada item é um <article> independente
+    ====================================================== -->
+    <section class="grid mt-2">
+
+      <!-- Feature 1 -->
+      <article>
+
+        <h3 class="flex align-center gap-1">
+
+          <!-- Ícone -->
+          <svg class="icon">
+            <use href="icons.svg#icon-dashboard"></use>
+          </svg>
+
+          CRM Simplificado
+        </h3>
+
+        <p>
+          Gerencie leads com facilidade e aumente suas conversões.
+        </p>
+
+      </article>
+
+      <!-- Feature 2 -->
+      <article>
+
+        <h3 class="flex align-center gap-1">
+
+          <svg class="icon">
+            <use href="icons.svg#icon-check"></use>
+          </svg>
+
+          Produtividade
+        </h3>
+
+        <p>
+          Organize tarefas, metas e acompanhe seu progresso.
+        </p>
+
+      </article>
+
+      <!-- Feature 3 -->
+      <article>
+
+        <h3 class="flex align-center gap-1">
+
+          <svg class="icon">
+            <use href="icons.svg#icon-settings"></use>
+          </svg>
+
+          Insights
+        </h3>
+
+        <p>
+          Tenha dados claros para tomar decisões melhores.
+        </p>
+
+      </article>
+
+    </section>
+
+
+    <!-- =====================================================
+         DASHBOARD PREVIEW
+         Área para apresentar o sistema
+    ====================================================== -->
+    <section class="mt-2">
+
+      <h2 class="flex align-center gap-1">
+
+        <svg class="icon">
+          <use href="icons.svg#icon-dashboard"></use>
+        </svg>
+
+        Seu painel central
+      </h2>
+
+      <p class="text-muted">
+        Tudo que você precisa em um único lugar.
+      </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         CTA FINAL (Conversão)
+         Incentiva o usuário a agir
+    ====================================================== -->
+    <section class="text-center mt-2">
+
+      <h2>Pronto para começar?</h2>
+
+      <p class="text-muted">
+        Crie sua conta e teste gratuitamente
+      </p>
+
+      <button class="mt-1">
+
+        <span class="flex align-center gap-1">
+
+          <svg class="icon">
+            <use href="icons.svg#icon-user"></use>
+          </svg>
+
+          <b>Criar Conta</b>
+        </span>
+
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER (Rodapé)
+       Informações institucionais
+  ====================================================== -->
+  <footer class="container mt-2 text-center">
+
+    <p class="text-muted">
+      © 2026 DO4ME - Todos os direitos reservados
+    </p>
+
+  </footer>
+
+</body>
+</html>
